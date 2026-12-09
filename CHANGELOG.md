@@ -3,6 +3,42 @@
 All notable changes to NEXUS DESKTOP — Tahoe Edition are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] — Release — Unreleased
+
+### Added
+- Tag-triggered GitHub Release (`v*` tags) that attaches `NEXUS-TAHOE-EDITION.dmg` as a pre-release.
+- Linux CI job that parses all sources in Swift 4.2 mode.
+- App bundle inspection in CI (architecture, minimum OS, embedded frameworks).
+- `scripts/generate_xcodeproj.py` for reproducible project files.
+
+### Changed
+- CI runs on `macos-latest`. Version 1.4.0, build 5.
+
+## [1.3.0] — Optimization — Unreleased
+
+### Added
+- Low Performance Mode (⌥⌘P): turns off blur, shadows and animations and refreshes widgets every 5 min. NEXUS offers it on first run on a 2010 MacBook Air.
+- Separate switches for animations, blur and shadows, plus panel opacity and corner radius.
+- Respects macOS *Reduce transparency* and *Reduce motion*.
+- Throttled rescans (at most every 2 minutes) and theme notifications sent only when the look changes.
+
+## [1.2.0] — Features — Unreleased
+
+### Added
+- Settings window (⌘,) with General, Appearance, Performance and Dock tabs, plus Reset all settings.
+- Favorites (Dock Favorites view) and a Recent view in the library. Tile context menu.
+- Custom wallpaper image, plus the Lake Blue and Charcoal wallpapers.
+- System information popover (model, CPU, memory, macOS, storage, battery).
+- Global ⌥Space shortcut (Carbon hot key) to open search from any app.
+- Launch at login (Login Items via System Events) and start minimized.
+
+## [1.1.0] — Interface — Unreleased
+
+### Added
+- NEXUS Dock: an independent launcher dock with favorites, hover magnification, running-app indicators and bottom/left/right position (⌥⌘D to show or hide).
+- Dashboard widgets: Battery, Storage, Memory, This Mac.
+- Tile hover effects, favorite badge, accent colors, top-bar info and settings buttons.
+
 ## [1.0.0] — Foundation — Unreleased
 
 ### Added

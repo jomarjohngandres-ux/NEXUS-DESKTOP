@@ -14,11 +14,13 @@ Created by **Jomar Andres** · MIT License
 
 | Version | Scope | State |
 |---|---|---|
-| 1.0 Foundation | Xcode project, main window, app scanning, launching, search, base theme | **Code complete — awaiting first macOS build and hardware test** |
-| 1.1 Interface | Dock, dashboard widgets, hover effects, polish | Planned |
-| 1.2 Features | Settings window, favorites, recents row, wallpapers, system info | Planned |
-| 1.3 Optimization | Low Performance Mode, animation/blur/shadow controls | Planned |
-| 1.4 Release | Final QA, release configuration, GitHub release | Planned |
+| 1.0 Foundation | Xcode project, main window, app scanning, launching, search, base theme | Code complete |
+| 1.1 Interface | NEXUS Dock, dashboard widgets, hover effects, polish | Code complete |
+| 1.2 Features | Settings window, favorites, recents, wallpapers, system info, global shortcut, launch at login | Code complete |
+| 1.3 Optimization | Low Performance Mode, animation/blur/shadow controls | Code complete |
+| 1.4 Release | Release configuration, CI build, tag-based GitHub Release | Code complete, **not yet tested on real hardware** |
+
+All versions are unreleased until NEXUS has been run on a real MacBook Air A1370 with High Sierra.
 
 ## Requirements
 
@@ -30,18 +32,36 @@ Created by **Jomar Andres** · MIT License
 | Network | None. NEXUS never connects to the internet. |
 | Build | Xcode 10.1 (last Xcode for High Sierra) or newer |
 
-## Features in 1.0
+## Features
 
+Library and search
 - Scans `/Applications`, `~/Applications` (and `/System/Applications` on newer macOS) in the background, up to 3 folders deep, plus Finder.
-- Alphabetical application grid with icons; click a tile to launch via `NSWorkspace`.
-- Inline filter field on the dashboard — Return launches the top match.
-- Quick search overlay (**⌘F**): real-time ranked results, ↑/↓ to move, Return to launch, Esc to close, search history and recently opened apps when empty.
-- Refresh library (**⌘R**), automatic rescan when NEXUS becomes active (at most every 2 minutes).
-- Dark (default) and light appearance (**⌘⇧L**), saved in `UserDefaults`.
-- Frosted glass panels; automatically falls back to solid panels when *Reduce transparency* is on.
-- Icon cache: icons are downsampled once on a background thread to their display size and kept in an `NSCache`.
-- Clock wakes once per minute (aligned to the minute), not every second.
-- Missing or moved apps show an alert and trigger a rescan instead of crashing.
+- Application grid with **All Apps / Dock Favorites / Recent** views. Right-click a tile to open it, add it to or remove it from the dock, or show it in Finder.
+- Inline filter field (Return launches the top match) and a quick-search overlay (**⌘F**) with ranked results, keyboard navigation, search history and recent apps.
+- Global shortcut **⌥Space** brings up NEXUS search from any app. It uses a Carbon hot key, so it needs no Accessibility permission.
+
+NEXUS Dock (an independent launcher dock, not a replacement for the macOS Dock)
+- Your favorite apps, hover magnification, and dots under running apps (from `NSWorkspace` notifications, no polling).
+- Can sit at the bottom, left or right. Icon size and magnification are adjustable. Right-click for Open / Remove / Show in Finder.
+
+Dashboard
+- Greeting, date and a clock that updates once per minute.
+- Widgets for **Battery**, **Storage**, **Memory** and **This Mac**. They refresh every 55 s, or every 5 min in Low Performance Mode.
+- System information popover (model, CPU, memory, macOS version, storage, battery).
+
+Appearance
+- Dark and light themes (**⌘⇧L**) and accent colors.
+- Wallpapers: Automatic, Tahoe Night, Tahoe Dawn, Lake Blue, Charcoal, or your own image (downsampled when it loads).
+- Frosted glass panels via `NSVisualEffectView`, with a solid fallback. NEXUS respects macOS *Reduce transparency* and *Reduce motion*.
+
+Performance
+- **Low Performance Mode** (**⌥⌘P**) turns off blur, shadows and animations and slows widget refresh. On first run on a 2010 MacBook Air, NEXUS offers to turn it on.
+- Separate switches for animations, blur and shadows, plus panel opacity and corner radius.
+- Icons are downsampled once on a background thread and cached. Rescans are throttled.
+
+Settings (**⌘,**), saved in `UserDefaults`
+- General: launch at login, start minimized, global shortcut, reset all settings.
+- Appearance, Performance and Dock tabs.
 
 ## Build & install
 
@@ -67,6 +87,8 @@ runtime, creates a compressed DMG with an Applications shortcut, and verifies it
 
 Every push to `main` builds the DMG on a GitHub-hosted Mac
 (`.github/workflows/build.yml`). Download it from the run's **Artifacts** section.
+Pushing a tag such as `v1.4.0` also publishes a GitHub **pre-release** with the
+DMG attached. A separate Linux job (`lint.yml`) parses every source file in Swift 4.2 mode.
 
 ### First launch
 
@@ -81,6 +103,10 @@ the first time. Right-click **NEXUS.app → Open → Open**. This is needed only
 | ↑ ↓ | Move through results |
 | Return | Launch selected app |
 | Esc | Close search |
+| ⌥Space | Show NEXUS search from any app (global) |
+| ⌘, | Settings |
+| ⌥⌘D | Show / hide the NEXUS Dock |
+| ⌥⌘P | Low Performance Mode on / off |
 | ⌘R | Refresh application library |
 | ⌘⇧L | Toggle dark / light |
 | ⌘1 | Show the NEXUS window |
@@ -102,7 +128,14 @@ NEXUS/
 ├── SearchController.swift      ⌘F search overlay
 ├── ThemeManager.swift          Colors, dark/light
 ├── GlassPanel.swift            Frosted panel with solid fallback
-├── WallpaperManager.swift      Built-in gradient wallpapers
+├── WallpaperManager.swift      Built-in and custom wallpapers
+├── DockView.swift              NEXUS Dock with magnification, running dots
+├── WidgetsView.swift           Battery / Storage / Memory / This Mac cards
+├── SystemInfo.swift            sysctl, IOKit battery, storage, memory
+├── SystemInfoPanel.swift       System information popover
+├── SettingsController.swift    Settings window (4 tabs)
+├── HotKey.swift                Global ⌥Space hot key (Carbon)
+├── LoginItem.swift             Launch at login (Login Items)
 ├── Glyphs.swift                Code-drawn template icons
 ├── Preferences.swift           UserDefaults wrapper
 ├── Log.swift                   Debug-only logging
@@ -110,20 +143,22 @@ NEXUS/
 └── Info.plist
 ```
 
-`DockView.swift`, `SettingsController.swift` and `SystemInfo.swift` arrive in
-versions 1.1–1.2.
+`scripts/generate_xcodeproj.py` regenerates `NEXUS.xcodeproj` from the files in `NEXUS/`.
 
 ## Privacy
 
-No analytics, no network access, no passwords, no background services. NEXUS
+No analytics, no network access, no passwords, no background services.
+"Launch at login" asks macOS for permission to control System Events once,
+only when you turn it on. NEXUS
 only reads application folders and stores its settings in
 `~/Library/Preferences/com.jomarandres.nexus-desktop.plist`. It never modifies
 or deletes applications or system files.
 
 ## Testing status
 
-Honest summary of what has and has not been verified:
+What has and has not been verified:
 
-- ✅ All Swift sources pass a Swift parser check in Swift 4.2 language mode (Linux, Swift 5.10 toolchain).
-- ⏳ Full compile, DMG creation: via GitHub Actions on macOS (see workflow runs).
-- ❌ Not yet run on a real MacBook Air A1370 / High Sierra. Please report results via Issues.
+- ✅ All Swift sources pass a parser check in Swift 4.2 language mode (locally and on GitHub Actions, Linux).
+- ⏳ Full compile and DMG creation on macOS via GitHub Actions. See the workflow runs for the current result.
+- ❌ Not compiled with Xcode 10.1 itself. CI uses a newer Xcode in Swift 4.2 mode.
+- ❌ Not yet run on a real MacBook Air A1370 with High Sierra. The dock, widgets, battery, hot key, login item, blur and Low Performance Mode all need a test on that hardware. Please report results via Issues.
