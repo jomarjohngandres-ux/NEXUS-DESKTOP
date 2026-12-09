@@ -84,4 +84,40 @@ enum Glyphs {
         hands.lineCapStyle = .round
         hands.stroke()
     }
+
+    /// Gear for Settings.
+    static let settings: NSImage = template { rect in
+        let center = NSPoint(x: rect.midX, y: rect.midY)
+        let teeth = NSBezierPath()
+        teeth.lineWidth = 2.6
+        teeth.lineCapStyle = .round
+        for index in 0..<8 {
+            let angle = CGFloat(index) * .pi / 4
+            teeth.move(to: NSPoint(x: center.x + cos(angle) * rect.width * 0.30,
+                                   y: center.y + sin(angle) * rect.height * 0.30))
+            teeth.line(to: NSPoint(x: center.x + cos(angle) * rect.width * 0.42,
+                                   y: center.y + sin(angle) * rect.height * 0.42))
+        }
+        teeth.stroke()
+        let ring = NSBezierPath(ovalIn: rect.insetBy(dx: rect.width * 0.22, dy: rect.height * 0.22))
+        ring.lineWidth = 2.2
+        ring.stroke()
+    }
+
+    /// Circled "i" for System Information.
+    static let info: NSImage = template { rect in
+        let inset = rect.insetBy(dx: rect.width * 0.12, dy: rect.height * 0.12)
+        let ring = NSBezierPath(ovalIn: inset)
+        ring.lineWidth = 1.5
+        ring.stroke()
+        let stem = NSBezierPath()
+        stem.move(to: NSPoint(x: rect.midX, y: rect.height * 0.28))
+        stem.line(to: NSPoint(x: rect.midX, y: rect.height * 0.56))
+        stem.lineWidth = 1.8
+        stem.lineCapStyle = .round
+        stem.stroke()
+        let dotSize = rect.width * 0.13
+        NSBezierPath(ovalIn: NSRect(x: rect.midX - dotSize / 2, y: rect.height * 0.66,
+                                    width: dotSize, height: dotSize)).fill()
+    }
 }

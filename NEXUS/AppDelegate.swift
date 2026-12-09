@@ -10,7 +10,7 @@
 
 import Cocoa
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     private var mainWindowController: MainWindowController?
 
@@ -20,9 +20,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let controller = MainWindowController()
         mainWindowController = controller
         controller.showWindow(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        if Preferences.shared.startMinimized {
+            controller.window?.miniaturize(nil)
+        } else {
+            NSApp.activate(ignoringOtherApps: true)
+        }
 
         AppScanner.shared.refresh()
+        updateHotKeyRegistration()
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(globalHotKeyPressed(_:)),
+            name: HotKey.pressedNotification,
+            object: nil)
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(preferencesDidChange(_:)),
+            name: Preferences.didChangeNotification,
+            object: nil)
+
+        offerLowPerformanceModeIfNeeded()
 
         // Follow "Reduce transparency" changes from System Preferences.
         NSWorkspace.shared.notificationCenter.addObserver(
@@ -48,6 +66,62 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        HotKey.shared.unregister()
+    }
+
+    // MARK: Global shortcut
+
+    private func updateHotKeyRegistration() {
+        if Preferences.shared.globalHotKeyEnabled {
+            HotKey.shared.register()
+        } else {
+            HotKey.shared.unregister()
+        }
+    }
+
+    @objc private func preferencesDidChange(_ note: Notification) {
+        if Preferences.shared.globalHotKeyEnabled != HotKey.shared.isRegistered {
+            updateHotKeyRegistration()
+        }
+    }
+
+    /// ⌥Space: bring NEXUS forward with search open (or close it if open).
+    @objc private func globalHotKeyPressed(_ note: Notification) {
+        let wasActive = NSApp.isActive
+        NSApp.activate(ignoringOtherApps: true)
+        showMainWindow(nil)
+        if wasActive {
+            mainWindowController?.toggleSearch()
+        } else {
+            mainWindowController?.showSearch()
+        }
+    }
+
+    // MARK: First run on older hardware
+
+    /// On a 2010–2011 MacBook Air, offer Low Performance Mode once.
+    private func offerLowPerformanceModeIfNeeded() {
+        let key = "nexus.offeredLowPerformanceMode"
+        let defaults = UserDefaults.standard
+        guard SystemInfo.isLegacyMacBookAir,
+              !defaults.bool(forKey: key),
+              !Preferences.shared.lowPerformanceMode,
+              let window = mainWindowController?.window else { return }
+        defaults.set(true, forKey: key)
+
+        let alert = NSAlert()
+        alert.messageText = "Turn on Low Performance Mode?"
+        alert.informativeText = "NEXUS detected a \(SystemInfo.modelName). Low Performance Mode turns off blur, shadows and animations so NEXUS stays fast. You can change this any time in Settings \u{203A} Performance."
+        alert.addButton(withTitle: "Turn On")
+        alert.addButton(withTitle: "Not Now")
+        alert.beginSheetModal(for: window) { response in
+            if response == .alertFirstButtonReturn {
+                Preferences.shared.lowPerformanceMode = true
+            }
+        }
+    }
+
     @objc private func accessibilityDisplayOptionsDidChange(_ note: Notification) {
         ThemeManager.shared.refresh()
     }
@@ -71,6 +145,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func toggleSearch(_ sender: Any?) {
         showMainWindow(sender)
         mainWindowController?.toggleSearch()
+    }
+
+    @objc func showSettings(_ sender: Any?) {
+        showMainWindow(sender)
+        mainWindowController?.showSettings()
+    }
+
+    @objc func toggleLowPerformanceMode(_ sender: Any?) {
+        Preferences.shared.lowPerformanceMode = !Preferences.shared.lowPerformanceMode
+    }
+
+    @objc func toggleDock(_ sender: Any?) {
+        Preferences.shared.showDock = !Preferences.shared.showDock
     }
 
     @objc func toggleAppearance(_ sender: Any?) {
@@ -103,6 +190,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "About NEXUS", action: #selector(showAbout(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
+        let settings = appMenu.addItem(withTitle: "Settings\u{2026}", action: #selector(showSettings(_:)), keyEquivalent: ",")
+        settings.target = self
+        appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Hide NEXUS", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         let hideOthers = appMenu.addItem(withTitle: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
         hideOthers.keyEquivalentModifierMask = [.command, .option]
@@ -133,6 +223,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appearance = viewMenu.addItem(withTitle: "Toggle Dark / Light Appearance", action: #selector(toggleAppearance(_:)), keyEquivalent: "l")
         appearance.keyEquivalentModifierMask = [.command, .shift]
         appearance.target = self
+        let dockItem = viewMenu.addItem(withTitle: "Show NEXUS Dock", action: #selector(toggleDock(_:)), keyEquivalent: "d")
+        dockItem.keyEquivalentModifierMask = [.command, .option]
+        dockItem.target = self
+        let lowItem = viewMenu.addItem(withTitle: "Low Performance Mode", action: #selector(toggleLowPerformanceMode(_:)), keyEquivalent: "p")
+        lowItem.keyEquivalentModifierMask = [.command, .option]
+        lowItem.target = self
         addSubmenu(viewMenu, title: "View", to: main)
 
         // Window
@@ -146,6 +242,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.windowsMenu = windowMenu
 
         return main
+    }
+
+    // Keeps check marks in the View menu in sync with the settings.
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        switch menuItem.action {
+        case #selector(toggleDock(_:))?:
+            menuItem.state = Preferences.shared.showDock ? .on : .off
+        case #selector(toggleLowPerformanceMode(_:))?:
+            menuItem.state = Preferences.shared.lowPerformanceMode ? .on : .off
+        default:
+            break
+        }
+        return true
     }
 
     private func addSubmenu(_ submenu: NSMenu, title: String, to main: NSMenu) {

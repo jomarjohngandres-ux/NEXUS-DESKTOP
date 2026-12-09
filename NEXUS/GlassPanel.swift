@@ -2,20 +2,31 @@
 //  GlassPanel.swift
 //  NEXUS DESKTOP — Tahoe Edition
 //
-//  A rounded, frosted "glass" container. Uses NSVisualEffectView when blur is
-//  enabled and falls back to a plain translucent fill otherwise, which is much
-//  cheaper for the 2010 MacBook Air's integrated GPU.
+//  A rounded, frosted "glass" container.
+//
+//  • Blur on:  NSVisualEffectView (clipped to the rounded shape) + soft shadow.
+//  • Blur off: a plain translucent fill — far cheaper for the 2010 MacBook
+//              Air's integrated GPU. Used by Low Performance Mode, "Reduce
+//              blur", and the system "Reduce transparency" option.
+//
+//  The panel's own layer is never masked so its shadow can extend outside;
+//  only the inner effect view is clipped to the corner radius.
 //
 
 import Cocoa
 
 class GlassPanel: NSView {
 
-    var cornerRadius: CGFloat = 16 {
+    /// nil = use the radius from Settings › Appearance.
+    var cornerRadius: CGFloat? {
         didSet { applyStyle() }
     }
 
     var showsBorder: Bool = true {
+        didSet { applyStyle() }
+    }
+
+    var showsShadow: Bool = true {
         didSet { applyStyle() }
     }
 
@@ -45,30 +56,65 @@ class GlassPanel: NSView {
         applyStyle()
     }
 
+    var effectiveCornerRadius: CGFloat {
+        return cornerRadius ?? ThemeManager.shared.current.cornerRadius
+    }
+
     func applyStyle() {
         let theme = ThemeManager.shared.current
         guard let layer = layer else { return }
+        let radius = effectiveCornerRadius
 
-        layer.cornerRadius = cornerRadius
-        layer.masksToBounds = true
+        layer.cornerRadius = radius
+        layer.masksToBounds = false
         layer.borderWidth = showsBorder ? 1 : 0
         layer.borderColor = theme.panelBorder.cgColor
 
-        if ThemeManager.shared.blurEnabled {
+        if showsShadow && theme.shadowsEnabled {
+            layer.shadowColor = NSColor.black.cgColor
+            layer.shadowOpacity = theme.isDark ? 0.35 : 0.18
+            layer.shadowRadius = 14
+            layer.shadowOffset = CGSize(width: 0, height: -4)
+        } else {
+            layer.shadowOpacity = 0
+        }
+
+        if theme.blurEnabled {
             let blur = effectView ?? installEffectView()
             blur.material = theme.glassMaterial
             blur.appearance = theme.nsAppearance
+            blur.alphaValue = theme.glassOpacity
+            blur.layer?.cornerRadius = radius
+            blur.layer?.masksToBounds = true
             layer.backgroundColor = NSColor.clear.cgColor
         } else {
             effectView?.removeFromSuperview()
             effectView = nil
             layer.backgroundColor = theme.panelFallback.cgColor
         }
+        updateShadowPath()
+    }
+
+    override func layout() {
+        super.layout()
+        updateShadowPath()
+    }
+
+    /// An explicit shadow path makes Core Animation skip the expensive
+    /// per-frame shadow shape calculation.
+    private func updateShadowPath() {
+        guard let layer = layer, layer.shadowOpacity > 0 else {
+            layer?.shadowPath = nil
+            return
+        }
+        let radius = min(effectiveCornerRadius, min(bounds.width, bounds.height) / 2)
+        layer.shadowPath = CGPath(roundedRect: bounds, cornerWidth: radius, cornerHeight: radius, transform: nil)
     }
 
     private func installEffectView() -> NSVisualEffectView {
         let blur = NSVisualEffectView()
         blur.translatesAutoresizingMaskIntoConstraints = false
+        blur.wantsLayer = true
         // Blend with the wallpaper drawn inside our own window.
         blur.blendingMode = .withinWindow
         blur.state = .active

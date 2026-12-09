@@ -173,13 +173,17 @@ final class SearchController: NSObject {
         reloadRows()
         host.window?.makeFirstResponder(searchField)
 
-        dimView.alphaValue = 0
-        panel.alphaValue = 0
-        NSAnimationContext.runAnimationGroup({ context in
-            context.duration = 0.14
-            self.dimView.animator().alphaValue = 1
-            self.panel.animator().alphaValue = 1
-        }, completionHandler: nil)
+        if ThemeManager.shared.current.animationsEnabled {
+            dimView.alphaValue = 0
+            panel.alphaValue = 0
+            ThemeManager.animate({ _ in
+                self.dimView.animator().alphaValue = 1
+                self.panel.animator().alphaValue = 1
+            })
+        } else {
+            dimView.alphaValue = 1
+            panel.alphaValue = 1
+        }
     }
 
     func dismiss() {

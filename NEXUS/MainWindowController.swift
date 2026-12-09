@@ -13,7 +13,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     let desktopViewController = DesktopViewController()
 
     init() {
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1100, height: 700),
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1100, height: 720),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                               backing: .buffered,
                               defer: false)
@@ -21,7 +21,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = false
-        window.minSize = NSSize(width: 820, height: 560)
+        window.minSize = NSSize(width: 900, height: 640)
         window.backgroundColor = .black
         window.appearance = ThemeManager.shared.current.nsAppearance
         window.collectionBehavior = [.fullScreenPrimary]
@@ -31,7 +31,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
         // Restore the last size/position; centre the window on first launch.
         if !window.setFrameUsingName("NexusMainWindow") {
-            window.setContentSize(NSSize(width: 1100, height: 700))
+            window.setContentSize(NSSize(width: 1100, height: 720))
             window.center()
         }
         window.setFrameAutosaveName("NexusMainWindow")
@@ -47,5 +47,13 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     func refreshLibrary() {
         desktopViewController.refreshLibrary(nil)
+    }
+
+    func showSearch() {
+        desktopViewController.showSearch()
+    }
+
+    func showSettings() {
+        desktopViewController.showSettings()
     }
 }

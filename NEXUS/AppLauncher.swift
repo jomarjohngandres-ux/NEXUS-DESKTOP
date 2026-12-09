@@ -63,6 +63,15 @@ final class AppLauncher {
         }
     }
 
+    /// Opens a Finder window with the application selected. Read-only.
+    func revealInFinder(_ app: AppEntry) {
+        guard FileManager.default.fileExists(atPath: app.path) else {
+            present(.missing(name: app.name))
+            return
+        }
+        NSWorkspace.shared.activateFileViewerSelecting([app.url])
+    }
+
     private func present(_ error: LaunchError) {
         let alert = NSAlert()
         alert.alertStyle = .warning

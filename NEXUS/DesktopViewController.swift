@@ -2,35 +2,53 @@
 //  DesktopViewController.swift
 //  NEXUS DESKTOP — Tahoe Edition
 //
-//  The main NEXUS screen: wallpaper, top bar, greeting, inline filter and the
-//  application library grid.
+//  The main NEXUS screen: wallpaper, top bar, greeting, widgets, the
+//  application library (All / Dock Favorites / Recent) and the NEXUS dock.
 //
 
 import Cocoa
 
 final class DesktopViewController: NSViewController {
 
+    private enum LibraryScope: Int {
+        case all = 0, favorites, recent
+    }
+
     private let wallpaper = WallpaperView()
     private let topBar = TopBarView()
     private let greetingLabel = NSTextField(labelWithString: "")
     private let subtitleLabel = NSTextField(labelWithString: "")
     private let filterField = NSSearchField()
+    private let widgets = WidgetsView()
 
     private let libraryPanel = GlassPanel()
-    private let libraryTitle = NSTextField(labelWithString: "Applications")
+    private let scopeControl = NSSegmentedControl(labels: ["All Apps", "Dock Favorites", "Recent"],
+                                                  trackingMode: .selectOne, target: nil, action: nil)
     private let libraryCount = NSTextField(labelWithString: "")
     private let refreshButton = NSButton()
     private let statusLabel = NSTextField(labelWithString: "")
     private let scrollView = NSScrollView()
     private let collectionView = NSCollectionView()
 
+    private let dock = DockView()
+
     private let searchController = SearchController()
+    private var settingsController: SettingsController?
+    private var systemInfoPopover: NSPopover?
+
     private var displayedApps: [AppEntry] = []
+    private var scope: LibraryScope = .all
+    private var lastWidgetRefresh = Date.distantPast
+
+    /// Constraints that change with widget visibility and dock position.
+    private var dynamicConstraints: [NSLayoutConstraint] = []
+    private var appliedLayoutKey = ""
+    private var appliedDockKey = ""
 
     // MARK: Lifecycle
 
     override func loadView() {
-        let root = NSView(frame: NSRect(x: 0, y: 0, width: 1100, height: 700))
+        let root = NSView(frame: NSRect(x: 0, y: 0, width: 1100, height: 720))
         root.wantsLayer = true
         view = root
     }
@@ -44,11 +62,17 @@ final class DesktopViewController: NSViewController {
                            name: AppScanner.didUpdateNotification, object: nil)
         center.addObserver(self, selector: #selector(themeDidChange(_:)),
                            name: ThemeManager.didChangeNotification, object: nil)
+        center.addObserver(self, selector: #selector(preferencesDidChange(_:)),
+                           name: Preferences.didChangeNotification, object: nil)
 
         topBar.onSearch = { [weak self] in self?.toggleSearch() }
         topBar.onToggleAppearance = { ThemeManager.shared.toggleAppearance() }
+        topBar.onSettings = { [weak self] in self?.showSettings() }
+        topBar.onSystemInfo = { [weak self] anchor in self?.showSystemInfo(from: anchor) }
+        topBar.onMinuteTick = { [weak self] in self?.minuteTick() }
 
         applyTheme()
+        applyLayoutPreferences()
         reloadLibrary()
     }
 
@@ -56,6 +80,7 @@ final class DesktopViewController: NSViewController {
         super.viewDidAppear()
         topBar.startClock()
         updateGreeting()
+        refreshWidgetsIfNeeded(force: true)
         view.window?.makeFirstResponder(filterField)
     }
 
@@ -69,17 +94,16 @@ final class DesktopViewController: NSViewController {
 
     private func buildLayout() {
         view.addSubview(wallpaper)
-        view.addSubview(topBar)
 
         greetingLabel.translatesAutoresizingMaskIntoConstraints = false
-        greetingLabel.font = NSFont.systemFont(ofSize: 30, weight: .semibold)
+        greetingLabel.font = NSFont.systemFont(ofSize: 28, weight: .semibold)
         greetingLabel.alignment = .center
         view.addSubview(greetingLabel)
 
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
         subtitleLabel.font = NSFont.systemFont(ofSize: 13)
         subtitleLabel.alignment = .center
-        subtitleLabel.stringValue = "Type to filter, or press \u{2318}F for quick search."
+        subtitleLabel.stringValue = "Type to filter \u{00B7} \u{2318}F quick search \u{00B7} \u{2325}Space from anywhere"
         view.addSubview(subtitleLabel)
 
         filterField.translatesAutoresizingMaskIntoConstraints = false
@@ -90,8 +114,12 @@ final class DesktopViewController: NSViewController {
         filterField.setAccessibilityLabel("Filter applications")
         view.addSubview(filterField)
 
+        view.addSubview(widgets)
         view.addSubview(libraryPanel)
         buildLibraryPanel()
+        view.addSubview(dock)
+        // Top bar last so it stays above everything else.
+        view.addSubview(topBar)
 
         NSLayoutConstraint.activate([
             wallpaper.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -104,29 +132,30 @@ final class DesktopViewController: NSViewController {
             topBar.topAnchor.constraint(equalTo: view.topAnchor),
             topBar.heightAnchor.constraint(equalToConstant: TopBarView.height),
 
-            greetingLabel.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 34),
-            greetingLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            greetingLabel.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 24),
+            greetingLabel.centerXAnchor.constraint(equalTo: libraryPanel.centerXAnchor),
 
-            subtitleLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant: 6),
-            subtitleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            subtitleLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant: 4),
+            subtitleLabel.centerXAnchor.constraint(equalTo: libraryPanel.centerXAnchor),
 
-            filterField.topAnchor.constraint(equalTo: subtitleLabel.bottomAnchor, constant: 18),
-            filterField.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            filterField.topAnchor.constraint(equalTo: subtitleLabel.bottomAnchor, constant: 14),
+            filterField.centerXAnchor.constraint(equalTo: libraryPanel.centerXAnchor),
             filterField.widthAnchor.constraint(equalToConstant: 380),
 
-            libraryPanel.topAnchor.constraint(equalTo: filterField.bottomAnchor, constant: 24),
-            libraryPanel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
-            libraryPanel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -40),
-            libraryPanel.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -32)
+            widgets.leadingAnchor.constraint(equalTo: libraryPanel.leadingAnchor),
+            widgets.trailingAnchor.constraint(equalTo: libraryPanel.trailingAnchor)
         ])
     }
 
     private func buildLibraryPanel() {
-        libraryPanel.cornerRadius = 18
+        libraryPanel.cornerRadius = nil
 
-        libraryTitle.translatesAutoresizingMaskIntoConstraints = false
-        libraryTitle.font = NSFont.systemFont(ofSize: 15, weight: .semibold)
-        libraryPanel.addSubview(libraryTitle)
+        scopeControl.translatesAutoresizingMaskIntoConstraints = false
+        scopeControl.selectedSegment = 0
+        scopeControl.target = self
+        scopeControl.action = #selector(scopeChanged(_:))
+        scopeControl.segmentStyle = .rounded
+        libraryPanel.addSubview(scopeControl)
 
         libraryCount.translatesAutoresizingMaskIntoConstraints = false
         libraryCount.font = NSFont.systemFont(ofSize: 12)
@@ -172,17 +201,17 @@ final class DesktopViewController: NSViewController {
         libraryPanel.addSubview(statusLabel)
 
         NSLayoutConstraint.activate([
-            libraryTitle.topAnchor.constraint(equalTo: libraryPanel.topAnchor, constant: 14),
-            libraryTitle.leadingAnchor.constraint(equalTo: libraryPanel.leadingAnchor, constant: 20),
-            libraryCount.firstBaselineAnchor.constraint(equalTo: libraryTitle.firstBaselineAnchor),
-            libraryCount.leadingAnchor.constraint(equalTo: libraryTitle.trailingAnchor, constant: 8),
+            scopeControl.topAnchor.constraint(equalTo: libraryPanel.topAnchor, constant: 12),
+            scopeControl.leadingAnchor.constraint(equalTo: libraryPanel.leadingAnchor, constant: 16),
+            libraryCount.centerYAnchor.constraint(equalTo: scopeControl.centerYAnchor),
+            libraryCount.leadingAnchor.constraint(equalTo: scopeControl.trailingAnchor, constant: 10),
 
-            refreshButton.centerYAnchor.constraint(equalTo: libraryTitle.centerYAnchor),
+            refreshButton.centerYAnchor.constraint(equalTo: scopeControl.centerYAnchor),
             refreshButton.trailingAnchor.constraint(equalTo: libraryPanel.trailingAnchor, constant: -16),
             refreshButton.widthAnchor.constraint(equalToConstant: 22),
             refreshButton.heightAnchor.constraint(equalToConstant: 22),
 
-            scrollView.topAnchor.constraint(equalTo: libraryTitle.bottomAnchor, constant: 10),
+            scrollView.topAnchor.constraint(equalTo: scopeControl.bottomAnchor, constant: 8),
             scrollView.leadingAnchor.constraint(equalTo: libraryPanel.leadingAnchor, constant: 8),
             scrollView.trailingAnchor.constraint(equalTo: libraryPanel.trailingAnchor, constant: -8),
             scrollView.bottomAnchor.constraint(equalTo: libraryPanel.bottomAnchor, constant: -8),
@@ -193,7 +222,114 @@ final class DesktopViewController: NSViewController {
         ])
     }
 
-    // MARK: Theme
+    /// Re-pins the widgets, library and dock for the current preferences.
+    /// Only rebuilds constraints when a relevant preference actually changed.
+    private func applyLayoutPreferences() {
+        let prefs = Preferences.shared
+        let showDock = prefs.showDock
+        let position = prefs.dockPosition
+        let iconSize = CGFloat(prefs.dockIconSize)
+        let showWidgets = prefs.showWidgets
+        let key = "\(showDock)|\(position.rawValue)|\(Int(iconSize))|\(showWidgets)"
+
+        // Rebuild dock icons only when the dock itself or its favorites changed.
+        let dockKey = "\(position.rawValue)|\(Int(iconSize))|" + prefs.favoritePaths.joined(separator: "\n")
+        if showDock && dockKey != appliedDockKey {
+            appliedDockKey = dockKey
+            dock.configure(position: position, iconSize: iconSize)
+        }
+        guard key != appliedLayoutKey else { return }
+        appliedLayoutKey = key
+
+        NSLayoutConstraint.deactivate(dynamicConstraints)
+        var constraints: [NSLayoutConstraint] = []
+        let margin: CGFloat = 32
+        let gap: CGFloat = 16
+
+        dock.isHidden = !showDock
+        widgets.isHidden = !showWidgets
+
+        // Widgets row (or nothing) sits under the filter field.
+        let libraryTopAnchor: NSLayoutYAxisAnchor
+        if showWidgets {
+            constraints.append(widgets.topAnchor.constraint(equalTo: filterField.bottomAnchor, constant: 18))
+            libraryTopAnchor = widgets.bottomAnchor
+        } else {
+            libraryTopAnchor = filterField.bottomAnchor
+        }
+        constraints.append(libraryPanel.topAnchor.constraint(equalTo: libraryTopAnchor, constant: 18))
+
+        if showDock {
+            let thickness = dock.thickness
+            switch position {
+            case .bottom:
+                constraints += [
+                    dock.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -14),
+                    dock.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+                    dock.heightAnchor.constraint(equalToConstant: thickness),
+                    dock.widthAnchor.constraint(lessThanOrEqualTo: view.widthAnchor, constant: -2 * margin),
+                    libraryPanel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: margin),
+                    libraryPanel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -margin),
+                    libraryPanel.bottomAnchor.constraint(equalTo: dock.topAnchor, constant: -gap)
+                ]
+            case .left, .right:
+                constraints += [
+                    dock.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: TopBarView.height / 2),
+                    dock.widthAnchor.constraint(equalToConstant: thickness),
+                    dock.heightAnchor.constraint(lessThanOrEqualTo: view.heightAnchor, constant: -(TopBarView.height + 2 * margin)),
+                    libraryPanel.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -margin)
+                ]
+                if position == .left {
+                    constraints += [
+                        dock.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14),
+                        libraryPanel.leadingAnchor.constraint(equalTo: dock.trailingAnchor, constant: gap),
+                        libraryPanel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -margin)
+                    ]
+                } else {
+                    constraints += [
+                        dock.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
+                        libraryPanel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: margin),
+                        libraryPanel.trailingAnchor.constraint(equalTo: dock.leadingAnchor, constant: -gap)
+                    ]
+                }
+            }
+            // Natural length, but never larger than the space available.
+            let length = (position == .bottom ? dock.widthAnchor : dock.heightAnchor)
+                .constraint(equalToConstant: dock.preferredLength)
+            length.priority = .defaultHigh
+            constraints.append(length)
+            dockLengthConstraint = length
+        } else {
+            constraints += [
+                libraryPanel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: margin),
+                libraryPanel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -margin),
+                libraryPanel.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -margin)
+            ]
+            dockLengthConstraint = nil
+        }
+
+        dynamicConstraints = constraints
+        NSLayoutConstraint.activate(constraints)
+    }
+
+    private var dockLengthConstraint: NSLayoutConstraint?
+
+    private func updateDockLength() {
+        dockLengthConstraint?.constant = dock.preferredLength
+    }
+
+    // MARK: Preferences & theme
+
+    @objc private func preferencesDidChange(_ note: Notification) {
+        applyLayoutPreferences()
+        updateDockLength()
+        if scope != .all {
+            reloadLibrary()
+        } else {
+            // Refresh dock badges on visible tiles without rebuilding the grid.
+            collectionView.reloadItems(at: collectionView.indexPathsForVisibleItems())
+        }
+    }
 
     @objc private func themeDidChange(_ note: Notification) {
         applyTheme()
@@ -209,7 +345,6 @@ final class DesktopViewController: NSViewController {
         topBar.applyTheme()
         greetingLabel.textColor = theme.primaryText
         subtitleLabel.textColor = theme.secondaryText
-        libraryTitle.textColor = theme.primaryText
         libraryCount.textColor = theme.secondaryText
         statusLabel.textColor = theme.secondaryText
         collectionView.reloadData()
@@ -227,10 +362,46 @@ final class DesktopViewController: NSViewController {
         greetingLabel.stringValue = firstName.isEmpty ? "\(salutation)." : "\(salutation), \(firstName)."
     }
 
+    // MARK: Widgets
+
+    private func minuteTick() {
+        updateGreeting()
+        refreshWidgetsIfNeeded(force: false)
+    }
+
+    /// Widgets refresh every minute, or every 5 minutes in Low Performance
+    /// Mode, and never while the window is hidden or minimized.
+    private func refreshWidgetsIfNeeded(force: Bool) {
+        guard Preferences.shared.showWidgets else { return }
+        guard let window = view.window, window.isVisible, !window.isMiniaturized else { return }
+        let interval: TimeInterval = Preferences.shared.lowPerformanceMode ? 300 : 55
+        guard force || Date().timeIntervalSince(lastWidgetRefresh) >= interval else { return }
+        lastWidgetRefresh = Date()
+        widgets.refresh()
+    }
+
     // MARK: Library
 
     @objc private func libraryDidUpdate(_ note: Notification) {
+        seedDefaultFavoritesIfNeeded()
         reloadLibrary()
+        dock.reload()
+        updateDockLength()
+    }
+
+    /// First run only: put a few familiar apps in the dock.
+    private func seedDefaultFavoritesIfNeeded() {
+        let prefs = Preferences.shared
+        guard !prefs.favoritesInitialized, !AppScanner.shared.apps.isEmpty else { return }
+        let preferredIDs = ["com.apple.finder", "com.apple.Safari", "com.apple.mail", "com.apple.iCal",
+                            "com.apple.Notes", "com.apple.AppStore", "com.apple.systempreferences"]
+        var paths: [String] = []
+        for id in preferredIDs {
+            if let app = AppScanner.shared.apps.first(where: { $0.bundleIdentifier == id }) {
+                paths.append(app.path)
+            }
+        }
+        prefs.favoritePaths = paths
     }
 
     @objc func refreshLibrary(_ sender: Any?) {
@@ -239,31 +410,55 @@ final class DesktopViewController: NSViewController {
         updateStatus()
     }
 
+    @objc private func scopeChanged(_ sender: NSSegmentedControl) {
+        scope = LibraryScope(rawValue: sender.selectedSegment) ?? .all
+        reloadLibrary()
+    }
+
     private func reloadLibrary() {
-        displayedApps = AppScanner.shared.search(filterField.stringValue)
+        let scanner = AppScanner.shared
+        let query = filterField.stringValue
+        let matches = scanner.search(query)
+        switch scope {
+        case .all:
+            displayedApps = matches
+        case .favorites:
+            let favorites = Set(Preferences.shared.favoritePaths)
+            let order = Preferences.shared.favoritePaths
+            displayedApps = matches.filter { favorites.contains($0.path) }
+                .sorted { (order.firstIndex(of: $0.path) ?? 0) < (order.firstIndex(of: $1.path) ?? 0) }
+        case .recent:
+            let matchPaths = Set(matches.map { $0.path })
+            displayedApps = Preferences.shared.recentApplicationPaths
+                .filter { matchPaths.contains($0) }
+                .compactMap { scanner.app(atPath: $0) }
+        }
         collectionView.reloadData()
-        let total = AppScanner.shared.apps.count
-        libraryCount.stringValue = AppScanner.shared.hasCompletedScan ? "\(total)" : ""
+        libraryCount.stringValue = scanner.hasCompletedScan ? "\(displayedApps.count) of \(scanner.apps.count)" : ""
         updateStatus()
     }
 
     private func updateStatus() {
         let scanner = AppScanner.shared
+        let query = filterField.stringValue.trimmingCharacters(in: .whitespaces)
         if !scanner.hasCompletedScan || (scanner.isScanning && scanner.apps.isEmpty) {
             statusLabel.stringValue = "Scanning applications\u{2026}"
-            statusLabel.isHidden = false
         } else if scanner.apps.isEmpty {
             statusLabel.stringValue = "No applications were found in /Applications or ~/Applications."
-            statusLabel.isHidden = false
-        } else if displayedApps.isEmpty {
-            statusLabel.stringValue = "No applications match \u{201C}\(filterField.stringValue)\u{201D}."
-            statusLabel.isHidden = false
+        } else if displayedApps.isEmpty && !query.isEmpty {
+            statusLabel.stringValue = "No applications match \u{201C}\(query)\u{201D}."
+        } else if displayedApps.isEmpty && scope == .favorites {
+            statusLabel.stringValue = "No dock favorites yet. Right-click an app and choose \u{201C}Add to Dock\u{201D}."
+        } else if displayedApps.isEmpty && scope == .recent {
+            statusLabel.stringValue = "Apps you open from NEXUS will appear here."
         } else {
             statusLabel.isHidden = true
+            return
         }
+        statusLabel.isHidden = false
     }
 
-    // MARK: Search
+    // MARK: Search, settings, info
 
     @objc func toggleSearch() {
         searchController.toggle(in: view)
@@ -271,6 +466,27 @@ final class DesktopViewController: NSViewController {
 
     @objc func showSearch() {
         searchController.present(in: view)
+    }
+
+    func showSettings() {
+        if settingsController == nil {
+            settingsController = SettingsController()
+        }
+        settingsController?.show()
+    }
+
+    func showSystemInfo(from anchor: NSView) {
+        if let popover = systemInfoPopover, popover.isShown {
+            popover.performClose(nil)
+            return
+        }
+        let popover = NSPopover()
+        popover.behavior = .transient
+        popover.animates = ThemeManager.shared.current.animationsEnabled
+        popover.appearance = ThemeManager.shared.current.nsAppearance
+        popover.contentViewController = SystemInfoViewController()
+        popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .maxY)
+        systemInfoPopover = popover
     }
 }
 

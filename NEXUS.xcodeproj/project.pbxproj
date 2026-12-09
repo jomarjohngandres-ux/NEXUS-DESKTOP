@@ -9,20 +9,27 @@
 /* Begin PBXBuildFile section */
 		7D2E8F1A615A1C75D07154BA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97F53879370B1587F84EE79 /* main.swift */; };
 		1D81FBFED3A359162AA66663 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0420C7D39AEB3C455B962A93 /* AppDelegate.swift */; };
-		C7603C3662234A56C855A3E5 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */; };
-		86C8D2527DE427A55E36A999 /* DesktopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14001FD85033FE7887E7707 /* DesktopViewController.swift */; };
-		BB65E9E80383AA01B98B1E0C /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */; };
-		8051934D56B382513BCE2234 /* AppTileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02055DF84FA96816CC0C3812 /* AppTileItem.swift */; };
-		516E5EA3FE74132A805D21C5 /* AppScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */; };
-		29498FC10ED1BBB1C761E1F2 /* IconCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877E02E60E43D2D04A9C2F4F /* IconCache.swift */; };
 		0DDD5CFF6A6D6FDD0819AED4 /* AppLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A37706F86AE95806C5449064 /* AppLauncher.swift */; };
-		6874B0D513537001F5CA9DEF /* SearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2039DC64A079B22B5E82C03A /* SearchController.swift */; };
-		5E462865F2575F24089AC019 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */; };
+		516E5EA3FE74132A805D21C5 /* AppScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */; };
+		8051934D56B382513BCE2234 /* AppTileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02055DF84FA96816CC0C3812 /* AppTileItem.swift */; };
+		86C8D2527DE427A55E36A999 /* DesktopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14001FD85033FE7887E7707 /* DesktopViewController.swift */; };
+		E5371F920A3681F297210F24 /* DockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA81BBB924AB54D72838DFB /* DockView.swift */; };
 		0FB3D1411A29F29D7D91D63B /* GlassPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EE2643B59F8651381C5B23 /* GlassPanel.swift */; };
-		1F71684E02FF224D1C45E4D9 /* WallpaperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */; };
 		C6995B72D814A36C8021B4EC /* Glyphs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E9EEB5B8BCCF435DCAFD6C5 /* Glyphs.swift */; };
-		869BBD9551F1A39EE5F3009F /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */; };
+		147100F4C07CD64E608EEA1C /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = A26D1B425A58572A8C78FAA4 /* HotKey.swift */; };
+		29498FC10ED1BBB1C761E1F2 /* IconCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877E02E60E43D2D04A9C2F4F /* IconCache.swift */; };
 		94A2D8F0FE97D3120C462079 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A65C6F4088C5C7309386BEC /* Log.swift */; };
+		AA2B010574071812B33308B1 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 787B1174B3173AE3B46DB642 /* LoginItem.swift */; };
+		C7603C3662234A56C855A3E5 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */; };
+		869BBD9551F1A39EE5F3009F /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */; };
+		6874B0D513537001F5CA9DEF /* SearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2039DC64A079B22B5E82C03A /* SearchController.swift */; };
+		BF50476E1C88DCAFD8847BA0 /* SettingsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7571333828BD07424102F2DB /* SettingsController.swift */; };
+		2988C5332043062E3CD1E7AB /* SystemInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29995ABC70AAA23B8ACA706D /* SystemInfo.swift */; };
+		7F6E3A5CD10F2979FBD09686 /* SystemInfoPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28DBFA54B7FEE30575874B4 /* SystemInfoPanel.swift */; };
+		5E462865F2575F24089AC019 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */; };
+		BB65E9E80383AA01B98B1E0C /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */; };
+		1F71684E02FF224D1C45E4D9 /* WallpaperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */; };
+		4B4779B59B4339DDB07AFBA3 /* WidgetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15F36153E7EDD503E9D32F45 /* WidgetsView.swift */; };
 		61143D204C27D8A3AD22D48C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 32BB636196F91ED59D7A4919 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -30,20 +37,27 @@
 		D2A57DC1D883FD21FB995169 /* NEXUS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NEXUS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B97F53879370B1587F84EE79 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		0420C7D39AEB3C455B962A93 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
-		D14001FD85033FE7887E7707 /* DesktopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopViewController.swift; sourceTree = "<group>"; };
-		77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBarView.swift; sourceTree = "<group>"; };
-		02055DF84FA96816CC0C3812 /* AppTileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTileItem.swift; sourceTree = "<group>"; };
-		3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScanner.swift; sourceTree = "<group>"; };
-		877E02E60E43D2D04A9C2F4F /* IconCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconCache.swift; sourceTree = "<group>"; };
 		A37706F86AE95806C5449064 /* AppLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLauncher.swift; sourceTree = "<group>"; };
-		2039DC64A079B22B5E82C03A /* SearchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchController.swift; sourceTree = "<group>"; };
-		B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScanner.swift; sourceTree = "<group>"; };
+		02055DF84FA96816CC0C3812 /* AppTileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTileItem.swift; sourceTree = "<group>"; };
+		D14001FD85033FE7887E7707 /* DesktopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopViewController.swift; sourceTree = "<group>"; };
+		4CA81BBB924AB54D72838DFB /* DockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockView.swift; sourceTree = "<group>"; };
 		86EE2643B59F8651381C5B23 /* GlassPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassPanel.swift; sourceTree = "<group>"; };
-		0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperManager.swift; sourceTree = "<group>"; };
 		2E9EEB5B8BCCF435DCAFD6C5 /* Glyphs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glyphs.swift; sourceTree = "<group>"; };
-		516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		A26D1B425A58572A8C78FAA4 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
+		877E02E60E43D2D04A9C2F4F /* IconCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconCache.swift; sourceTree = "<group>"; };
 		1A65C6F4088C5C7309386BEC /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
+		787B1174B3173AE3B46DB642 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
+		516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		2039DC64A079B22B5E82C03A /* SearchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchController.swift; sourceTree = "<group>"; };
+		7571333828BD07424102F2DB /* SettingsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsController.swift; sourceTree = "<group>"; };
+		29995ABC70AAA23B8ACA706D /* SystemInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemInfo.swift; sourceTree = "<group>"; };
+		C28DBFA54B7FEE30575874B4 /* SystemInfoPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemInfoPanel.swift; sourceTree = "<group>"; };
+		B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBarView.swift; sourceTree = "<group>"; };
+		0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperManager.swift; sourceTree = "<group>"; };
+		15F36153E7EDD503E9D32F45 /* WidgetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetsView.swift; sourceTree = "<group>"; };
 		32BB636196F91ED59D7A4919 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		707A1B8AA6F495C9BF6658C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -80,20 +94,27 @@
 			children = (
 				B97F53879370B1587F84EE79 /* main.swift */,
 				0420C7D39AEB3C455B962A93 /* AppDelegate.swift */,
-				0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */,
-				D14001FD85033FE7887E7707 /* DesktopViewController.swift */,
-				77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */,
-				02055DF84FA96816CC0C3812 /* AppTileItem.swift */,
-				3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */,
-				877E02E60E43D2D04A9C2F4F /* IconCache.swift */,
 				A37706F86AE95806C5449064 /* AppLauncher.swift */,
-				2039DC64A079B22B5E82C03A /* SearchController.swift */,
-				B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */,
+				3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */,
+				02055DF84FA96816CC0C3812 /* AppTileItem.swift */,
+				D14001FD85033FE7887E7707 /* DesktopViewController.swift */,
+				4CA81BBB924AB54D72838DFB /* DockView.swift */,
 				86EE2643B59F8651381C5B23 /* GlassPanel.swift */,
-				0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */,
 				2E9EEB5B8BCCF435DCAFD6C5 /* Glyphs.swift */,
-				516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */,
+				A26D1B425A58572A8C78FAA4 /* HotKey.swift */,
+				877E02E60E43D2D04A9C2F4F /* IconCache.swift */,
 				1A65C6F4088C5C7309386BEC /* Log.swift */,
+				787B1174B3173AE3B46DB642 /* LoginItem.swift */,
+				0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */,
+				516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */,
+				2039DC64A079B22B5E82C03A /* SearchController.swift */,
+				7571333828BD07424102F2DB /* SettingsController.swift */,
+				29995ABC70AAA23B8ACA706D /* SystemInfo.swift */,
+				C28DBFA54B7FEE30575874B4 /* SystemInfoPanel.swift */,
+				B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */,
+				77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */,
+				0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */,
+				15F36153E7EDD503E9D32F45 /* WidgetsView.swift */,
 				307A90002D1285ED8C05A9E0 /* Resources */,
 				707A1B8AA6F495C9BF6658C2 /* Info.plist */,
 			);
@@ -179,20 +200,27 @@
 			files = (
 				7D2E8F1A615A1C75D07154BA /* main.swift in Sources */,
 				1D81FBFED3A359162AA66663 /* AppDelegate.swift in Sources */,
-				C7603C3662234A56C855A3E5 /* MainWindowController.swift in Sources */,
-				86C8D2527DE427A55E36A999 /* DesktopViewController.swift in Sources */,
-				BB65E9E80383AA01B98B1E0C /* TopBarView.swift in Sources */,
-				8051934D56B382513BCE2234 /* AppTileItem.swift in Sources */,
-				516E5EA3FE74132A805D21C5 /* AppScanner.swift in Sources */,
-				29498FC10ED1BBB1C761E1F2 /* IconCache.swift in Sources */,
 				0DDD5CFF6A6D6FDD0819AED4 /* AppLauncher.swift in Sources */,
-				6874B0D513537001F5CA9DEF /* SearchController.swift in Sources */,
-				5E462865F2575F24089AC019 /* ThemeManager.swift in Sources */,
+				516E5EA3FE74132A805D21C5 /* AppScanner.swift in Sources */,
+				8051934D56B382513BCE2234 /* AppTileItem.swift in Sources */,
+				86C8D2527DE427A55E36A999 /* DesktopViewController.swift in Sources */,
+				E5371F920A3681F297210F24 /* DockView.swift in Sources */,
 				0FB3D1411A29F29D7D91D63B /* GlassPanel.swift in Sources */,
-				1F71684E02FF224D1C45E4D9 /* WallpaperManager.swift in Sources */,
 				C6995B72D814A36C8021B4EC /* Glyphs.swift in Sources */,
-				869BBD9551F1A39EE5F3009F /* Preferences.swift in Sources */,
+				147100F4C07CD64E608EEA1C /* HotKey.swift in Sources */,
+				29498FC10ED1BBB1C761E1F2 /* IconCache.swift in Sources */,
 				94A2D8F0FE97D3120C462079 /* Log.swift in Sources */,
+				AA2B010574071812B33308B1 /* LoginItem.swift in Sources */,
+				C7603C3662234A56C855A3E5 /* MainWindowController.swift in Sources */,
+				869BBD9551F1A39EE5F3009F /* Preferences.swift in Sources */,
+				6874B0D513537001F5CA9DEF /* SearchController.swift in Sources */,
+				BF50476E1C88DCAFD8847BA0 /* SettingsController.swift in Sources */,
+				2988C5332043062E3CD1E7AB /* SystemInfo.swift in Sources */,
+				7F6E3A5CD10F2979FBD09686 /* SystemInfoPanel.swift in Sources */,
+				5E462865F2575F24089AC019 /* ThemeManager.swift in Sources */,
+				BB65E9E80383AA01B98B1E0C /* TopBarView.swift in Sources */,
+				1F71684E02FF224D1C45E4D9 /* WallpaperManager.swift in Sources */,
+				4B4779B59B4339DDB07AFBA3 /* WidgetsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -14,7 +14,12 @@ final class TopBarView: NSView {
     static let height: CGFloat = 28
 
     var onSearch: (() -> Void)?
+    /// Called on every clock tick (once per minute).
+    var onMinuteTick: (() -> Void)?
     var onToggleAppearance: (() -> Void)?
+    var onSettings: (() -> Void)?
+    /// Receives the button so a popover can be anchored to it.
+    var onSystemInfo: ((NSView) -> Void)?
 
     private let background = GlassPanel()
     private let logoLabel = NSTextField(labelWithString: "")
@@ -22,6 +27,8 @@ final class TopBarView: NSView {
     private let clockLabel = NSTextField(labelWithString: "")
     private let searchButton = NSButton()
     private let appearanceButton = NSButton()
+    private let infoButton = NSButton()
+    private let settingsButton = NSButton()
 
     private var clockTimer: Timer?
     private let dateFormatter: DateFormatter = {
@@ -57,6 +64,7 @@ final class TopBarView: NSView {
         translatesAutoresizingMaskIntoConstraints = false
         background.cornerRadius = 0
         background.showsBorder = false
+        background.showsShadow = false
         addSubview(background)
 
         for label in [logoLabel, dateLabel, clockLabel] {
@@ -68,7 +76,9 @@ final class TopBarView: NSView {
         clockLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold)
 
         configure(searchButton, image: Glyphs.search, tip: "Search Applications (\u{2318}F)", action: #selector(searchClicked(_:)))
-        configure(appearanceButton, image: Glyphs.appearance, tip: "Switch Dark / Light Appearance", action: #selector(appearanceClicked(_:)))
+        configure(appearanceButton, image: Glyphs.appearance, tip: "Switch Dark / Light Appearance (\u{2318}\u{21E7}L)", action: #selector(appearanceClicked(_:)))
+        configure(infoButton, image: Glyphs.info, tip: "System Information", action: #selector(infoClicked(_:)))
+        configure(settingsButton, image: Glyphs.settings, tip: "Settings (\u{2318},)", action: #selector(settingsClicked(_:)))
 
         NSLayoutConstraint.activate([
             background.leadingAnchor.constraint(equalTo: leadingAnchor),
@@ -85,7 +95,11 @@ final class TopBarView: NSView {
             dateLabel.trailingAnchor.constraint(equalTo: clockLabel.leadingAnchor, constant: -10),
             dateLabel.centerYAnchor.constraint(equalTo: centerYAnchor),
 
-            appearanceButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -12),
+            settingsButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -12),
+            settingsButton.centerYAnchor.constraint(equalTo: centerYAnchor),
+            infoButton.trailingAnchor.constraint(equalTo: settingsButton.leadingAnchor, constant: -10),
+            infoButton.centerYAnchor.constraint(equalTo: centerYAnchor),
+            appearanceButton.trailingAnchor.constraint(equalTo: infoButton.leadingAnchor, constant: -10),
             appearanceButton.centerYAnchor.constraint(equalTo: centerYAnchor),
             searchButton.trailingAnchor.constraint(equalTo: appearanceButton.leadingAnchor, constant: -10),
             searchButton.centerYAnchor.constraint(equalTo: centerYAnchor)
@@ -143,6 +157,7 @@ final class TopBarView: NSView {
         let fireDate = now.addingTimeInterval(TimeInterval(60 - seconds) + 0.05)
         let timer = Timer(fire: fireDate, interval: 60, repeats: true) { [weak self] _ in
             self?.updateClock()
+            self?.onMinuteTick?()
         }
         timer.tolerance = 1.0
         RunLoop.main.add(timer, forMode: .common)
@@ -168,5 +183,13 @@ final class TopBarView: NSView {
 
     @objc private func appearanceClicked(_ sender: Any?) {
         onToggleAppearance?()
+    }
+
+    @objc private func settingsClicked(_ sender: Any?) {
+        onSettings?()
+    }
+
+    @objc private func infoClicked(_ sender: NSButton) {
+        onSystemInfo?(sender)
     }
 }
