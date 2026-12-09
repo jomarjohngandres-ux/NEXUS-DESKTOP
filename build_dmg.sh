@@ -80,7 +80,7 @@ xcodebuild \
   DEAD_CODE_STRIPPING=YES \
   CODE_SIGN_IDENTITY="-" \
   CODE_SIGNING_REQUIRED=NO \
-  build | { command -v xcpretty >/dev/null 2>&1 && xcpretty || cat; }
+  build 2>&1 | tee "${BUILD_DIR}/xcodebuild.log" | { command -v xcpretty >/dev/null 2>&1 && xcpretty || cat; }
 
 APP_PATH="${DERIVED_DATA}/Build/Products/${CONFIGURATION}/${APP_NAME}.app"
 [[ -d "$APP_PATH" ]] || fail "Build finished but ${APP_PATH} was not found."

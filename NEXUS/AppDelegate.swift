@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // Picks up apps installed or removed while NEXUS was in the background.
         NotificationCenter.default.addObserver(
             self,
-            selector: #selector(applicationDidBecomeActive(_:)),
+            selector: #selector(handleDidBecomeActive(_:)),
             name: NSApplication.didBecomeActiveNotification,
             object: nil)
     }
@@ -128,7 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     private var lastActivationRescan = Date()
 
-    @objc private func applicationDidBecomeActive(_ note: Notification) {
+    @objc private func handleDidBecomeActive(_ note: Notification) {
         // Throttle: at most one automatic rescan every two minutes.
         guard Date().timeIntervalSince(lastActivationRescan) > 120 else { return }
         lastActivationRescan = Date()

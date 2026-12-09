@@ -29,6 +29,10 @@ jobs:
       - name: Build Release DMG
         run: ./build_dmg.sh
 
+      - name: Show all compiler errors
+        if: failure()
+        run: grep -E "error:" build/xcodebuild.log | sort -u || true
+
       - name: Inspect app bundle
         run: |
           APP=build/DerivedData/Build/Products/Release/NEXUS.app
