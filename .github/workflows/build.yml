@@ -1,12 +1,17 @@
 name: Build NEXUS DMG
 
-# Builds the Release DMG on a GitHub-hosted Mac on every push and pull request.
-# The DMG is attached to the run as a downloadable artifact.
+# Builds the Release DMG on a GitHub-hosted Mac on every push and pull request
+# and attaches it to the run as a downloadable artifact.
+# Pushing a tag such as v1.4.0 also publishes a GitHub Release with the DMG.
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -17,6 +22,7 @@ jobs:
 
       - name: Show toolchain
         run: |
+          sw_vers
           xcodebuild -version
           swift --version
 
@@ -28,11 +34,24 @@ jobs:
           APP=build/DerivedData/Build/Products/Release/NEXUS.app
           file "$APP/Contents/MacOS/NEXUS"
           otool -l "$APP/Contents/MacOS/NEXUS" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" || true
-          ls "$APP/Contents/Frameworks" || true
+          echo "Embedded frameworks:"; ls "$APP/Contents/Frameworks" 2>/dev/null || echo "(none)"
+          echo "Linked libraries:"; otool -L "$APP/Contents/MacOS/NEXUS"
 
-      - name: Upload DMG
+      - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
           name: NEXUS-TAHOE-EDITION
           path: dist/NEXUS-TAHOE-EDITION.dmg
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NOTES="$(awk -v v="${TAG#v}" '$0 ~ "^## \\[" v "\\]" {p=1; next} /^## \[/ {p=0} p' CHANGELOG.md)"
+          gh release create "$TAG" dist/NEXUS-TAHOE-EDITION.dmg \
+            --title "NEXUS Desktop — Tahoe Edition ${TAG}" \
+            --notes "${NOTES:-See CHANGELOG.md}" \
+            --prerelease

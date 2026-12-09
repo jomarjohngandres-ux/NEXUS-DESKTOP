@@ -1,0 +1,20 @@
+name: Swift 4.2 syntax check
+
+# Fast check on Linux: parses every source file in Swift 4.2 language mode.
+# (AppKit is not available on Linux, so the full compile runs on macOS in
+# build.yml; this catches syntax errors in seconds.)
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    container: swift:5.10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse sources (Swift 4.2 mode)
+        run: swiftc -frontend -parse -swift-version 4.2 NEXUS/*.swift
+      - name: Check build script syntax
+        run: bash -n build_dmg.sh
