@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode
+build/
+dist/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Generated installers
+*.dmg
+
+# Secrets (never commit)
+.env
+*.p12
+*.mobileprovision

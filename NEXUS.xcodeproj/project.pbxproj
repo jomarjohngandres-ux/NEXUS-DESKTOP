@@ -1,0 +1,340 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 50;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7D2E8F1A615A1C75D07154BA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97F53879370B1587F84EE79 /* main.swift */; };
+		1D81FBFED3A359162AA66663 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0420C7D39AEB3C455B962A93 /* AppDelegate.swift */; };
+		C7603C3662234A56C855A3E5 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */; };
+		86C8D2527DE427A55E36A999 /* DesktopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14001FD85033FE7887E7707 /* DesktopViewController.swift */; };
+		BB65E9E80383AA01B98B1E0C /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */; };
+		8051934D56B382513BCE2234 /* AppTileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02055DF84FA96816CC0C3812 /* AppTileItem.swift */; };
+		516E5EA3FE74132A805D21C5 /* AppScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */; };
+		29498FC10ED1BBB1C761E1F2 /* IconCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877E02E60E43D2D04A9C2F4F /* IconCache.swift */; };
+		0DDD5CFF6A6D6FDD0819AED4 /* AppLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A37706F86AE95806C5449064 /* AppLauncher.swift */; };
+		6874B0D513537001F5CA9DEF /* SearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2039DC64A079B22B5E82C03A /* SearchController.swift */; };
+		5E462865F2575F24089AC019 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */; };
+		0FB3D1411A29F29D7D91D63B /* GlassPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EE2643B59F8651381C5B23 /* GlassPanel.swift */; };
+		1F71684E02FF224D1C45E4D9 /* WallpaperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */; };
+		C6995B72D814A36C8021B4EC /* Glyphs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E9EEB5B8BCCF435DCAFD6C5 /* Glyphs.swift */; };
+		869BBD9551F1A39EE5F3009F /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */; };
+		94A2D8F0FE97D3120C462079 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A65C6F4088C5C7309386BEC /* Log.swift */; };
+		61143D204C27D8A3AD22D48C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 32BB636196F91ED59D7A4919 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D2A57DC1D883FD21FB995169 /* NEXUS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NEXUS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B97F53879370B1587F84EE79 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		0420C7D39AEB3C455B962A93 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
+		D14001FD85033FE7887E7707 /* DesktopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopViewController.swift; sourceTree = "<group>"; };
+		77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBarView.swift; sourceTree = "<group>"; };
+		02055DF84FA96816CC0C3812 /* AppTileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTileItem.swift; sourceTree = "<group>"; };
+		3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScanner.swift; sourceTree = "<group>"; };
+		877E02E60E43D2D04A9C2F4F /* IconCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconCache.swift; sourceTree = "<group>"; };
+		A37706F86AE95806C5449064 /* AppLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLauncher.swift; sourceTree = "<group>"; };
+		2039DC64A079B22B5E82C03A /* SearchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchController.swift; sourceTree = "<group>"; };
+		B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		86EE2643B59F8651381C5B23 /* GlassPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassPanel.swift; sourceTree = "<group>"; };
+		0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperManager.swift; sourceTree = "<group>"; };
+		2E9EEB5B8BCCF435DCAFD6C5 /* Glyphs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glyphs.swift; sourceTree = "<group>"; };
+		516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		1A65C6F4088C5C7309386BEC /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
+		32BB636196F91ED59D7A4919 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		707A1B8AA6F495C9BF6658C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DAF6AA633395B1B76148E35B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B731CEFC6751AAE0EC69B98 = {
+			isa = PBXGroup;
+			children = (
+				2B2467586EFF8891753E9635 /* NEXUS */,
+				86024CAD1E83101D97359D73 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		86024CAD1E83101D97359D73 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D2A57DC1D883FD21FB995169 /* NEXUS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2B2467586EFF8891753E9635 /* NEXUS */ = {
+			isa = PBXGroup;
+			children = (
+				B97F53879370B1587F84EE79 /* main.swift */,
+				0420C7D39AEB3C455B962A93 /* AppDelegate.swift */,
+				0162FACCFC0B5F37F9BDF4EF /* MainWindowController.swift */,
+				D14001FD85033FE7887E7707 /* DesktopViewController.swift */,
+				77B53BCF3C71AF7557FECEC3 /* TopBarView.swift */,
+				02055DF84FA96816CC0C3812 /* AppTileItem.swift */,
+				3A0F93ACE7E1BFDEB321475B /* AppScanner.swift */,
+				877E02E60E43D2D04A9C2F4F /* IconCache.swift */,
+				A37706F86AE95806C5449064 /* AppLauncher.swift */,
+				2039DC64A079B22B5E82C03A /* SearchController.swift */,
+				B623A0B4CD6D822E86BD1AE7 /* ThemeManager.swift */,
+				86EE2643B59F8651381C5B23 /* GlassPanel.swift */,
+				0FE4CFDCE37044576C53F515 /* WallpaperManager.swift */,
+				2E9EEB5B8BCCF435DCAFD6C5 /* Glyphs.swift */,
+				516ECBCCDC91DAF7CFF973D2 /* Preferences.swift */,
+				1A65C6F4088C5C7309386BEC /* Log.swift */,
+				307A90002D1285ED8C05A9E0 /* Resources */,
+				707A1B8AA6F495C9BF6658C2 /* Info.plist */,
+			);
+			path = NEXUS;
+			sourceTree = "<group>";
+		};
+		307A90002D1285ED8C05A9E0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				32BB636196F91ED59D7A4919 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* NEXUS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD5B959833E219C36151D647 /* Build configuration list for PBXNativeTarget "NEXUS" */;
+			buildPhases = (
+				0F78FE532035D122ED352DBA /* Sources */,
+				DAF6AA633395B1B76148E35B /* Frameworks */,
+				943E4BBD9B51C81965501BA3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NEXUS;
+			productName = NEXUS;
+			productReference = D2A57DC1D883FD21FB995169 /* NEXUS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1010;
+				LastUpgradeCheck = 1010;
+				ORGANIZATIONNAME = "Jomar Andres";
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 10.1;
+					};
+				};
+			};
+			buildConfigurationList = 2CA666E9AB7FD185F98B8152 /* Build configuration list for PBXProject "NEXUS" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2B731CEFC6751AAE0EC69B98;
+			productRefGroup = 86024CAD1E83101D97359D73 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* NEXUS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		943E4BBD9B51C81965501BA3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				61143D204C27D8A3AD22D48C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0F78FE532035D122ED352DBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D2E8F1A615A1C75D07154BA /* main.swift in Sources */,
+				1D81FBFED3A359162AA66663 /* AppDelegate.swift in Sources */,
+				C7603C3662234A56C855A3E5 /* MainWindowController.swift in Sources */,
+				86C8D2527DE427A55E36A999 /* DesktopViewController.swift in Sources */,
+				BB65E9E80383AA01B98B1E0C /* TopBarView.swift in Sources */,
+				8051934D56B382513BCE2234 /* AppTileItem.swift in Sources */,
+				516E5EA3FE74132A805D21C5 /* AppScanner.swift in Sources */,
+				29498FC10ED1BBB1C761E1F2 /* IconCache.swift in Sources */,
+				0DDD5CFF6A6D6FDD0819AED4 /* AppLauncher.swift in Sources */,
+				6874B0D513537001F5CA9DEF /* SearchController.swift in Sources */,
+				5E462865F2575F24089AC019 /* ThemeManager.swift in Sources */,
+				0FB3D1411A29F29D7D91D63B /* GlassPanel.swift in Sources */,
+				1F71684E02FF224D1C45E4D9 /* WallpaperManager.swift in Sources */,
+				C6995B72D814A36C8021B4EC /* Glyphs.swift in Sources */,
+				869BBD9551F1A39EE5F3009F /* Preferences.swift in Sources */,
+				94A2D8F0FE97D3120C462079 /* Log.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2D53B50AE2273FABAAF8B8FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 4.2;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D4B2141B77146EF47E948847 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 4.2;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FA7C752E798F561D7D156D98 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = x86_64;
+				VALID_ARCHS = x86_64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = NEXUS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jomarandres.nexus-desktop";
+				PRODUCT_NAME = NEXUS;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_VERSION = 4.2;
+			};
+			name = Debug;
+		};
+		22F75101C717335ACF4089A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = x86_64;
+				VALID_ARCHS = x86_64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = NEXUS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jomarandres.nexus-desktop";
+				PRODUCT_NAME = NEXUS;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_VERSION = 4.2;
+				DEAD_CODE_STRIPPING = YES;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = all;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2CA666E9AB7FD185F98B8152 /* Build configuration list for PBXProject "NEXUS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D53B50AE2273FABAAF8B8FA /* Debug */,
+				D4B2141B77146EF47E948847 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DD5B959833E219C36151D647 /* Build configuration list for PBXNativeTarget "NEXUS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA7C752E798F561D7D156D98 /* Debug */,
+				22F75101C717335ACF4089A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
