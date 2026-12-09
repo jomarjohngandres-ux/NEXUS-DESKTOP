@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `scripts/generate_xcodeproj.py` for reproducible project files.
 
 ### Changed
-- CI runs on `macos-latest`. Version 1.4.0, build 5.
+- CI runs on `macos-15-intel` (Intel Mac runner). Version 1.4.0, build 5.
 
 ## [1.3.0] — Optimization — Unreleased
 
